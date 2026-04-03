@@ -1,0 +1,8 @@
+django
+djangorestframework
+djangorestframework-simplejwt
+pillow
+django-cors-headers
+google-generativeai
+python-dotenv
+requests

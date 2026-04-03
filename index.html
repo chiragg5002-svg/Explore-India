@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore India - Complete Tourism Guide</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="train_styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#2563eb" />
+    <style>
+      body {
+        background: linear-gradient(to right, #ff7e5f, #feb47b);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container">
+        <div class="logo">
+          <i class="fas fa-mountain"></i>
+          <span>Explore India</span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#hotels">Hotels</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#trending">Trending</a></li>
+          <li><a href="#emergency">Emergency</a></li>
+          <li><a href="#upload">Detect Landmark</a></li>
+          <li><a href="#" id="openAuth">Sign In</a></li>
+        </ul>
+        <button class="dark-mode-toggle" id="darkModeToggle">
+          <i class="fas fa-moon"></i>
+        </button>
+        <div class="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1>Discover Incredible India</h1>
+        <p>Your Complete Guide to Temples, Forts, Waterfalls, Beaches & More</p>
+        <div class="search-box">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search destinations, temples, forts..."
+          />
+          <button id="searchBtn"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section id="upload" class="upload-section">
+      <div class="container">
+        <h2 class="section-title">🖼️ Upload Image to Detect Landmark</h2>
+        <p class="section-subtitle">Only logged-in users can upload images</p>
+        <div id="uploadGate" class="upload-gate">
+          <p id="uploadGateMsg">Please sign in to use Landmark Detection.</p>
+          <button class="btn-primary" id="uploadGateBtn">Sign In</button>
+        </div>
+        <form id="uploadForm" class="upload-form" enctype="multipart/form-data">
+          <div class="upload-drop">
+            <input
+              type="file"
+              id="imageInput"
+              name="image"
+              accept="image/*"
+              required
+            />
+            <label for="imageInput" class="upload-label">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>Choose an image of a South Indian landmark</span>
+            </label>
+          </div>
+          <button type="submit" class="btn-primary" id="uploadBtn">
+            Detect Landmark
+          </button>
+        </form>
+        <div id="resultArea" class="result-area"></div>
+      </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+      <div class="container">
+        <h2 class="section-title">Experience India's Beauty</h2>
+        <div class="video-container">
+          <video id="tourismVideo" autoplay loop muted playsinline class="hero-video">
+            <source src="tourism-video.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div class="video-overlay">
+            <button class="play-btn" id="playVideo">
+              <i class="fas fa-play"></i>
+            </button>
+          </div>
+        </div>
+        <div class="video-description">
+          <h3>Discover Incredible India</h3>
+          <p>
+            Watch this breathtaking video showcasing the diverse landscapes,
+            rich culture, and unforgettable experiences that await you in India.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Grid -->
+    <section id="categories" class="categories-section">
+      <div class="container">
+        <h2 class="section-title">Explore by Category</h2>
+        <div class="category-grid">
+          <div class="category-card" data-category="temples">
+            <i class="fas fa-place-of-worship"></i>
+            <h3>Temples & Religious Sites</h3>
+            <p>Major temples, heritage sites, churches, mosques, gurudwaras</p>
+          </div>
+          <div class="category-card" data-category="forts">
+            <i class="fas fa-chess-rook"></i>
+            <h3>Forts & Palaces</h3>
+            <p>Historic forts, royal palaces, ancient kingdoms</p>
+          </div>
+          <div class="category-card" data-category="waterfalls">
+            <i class="fas fa-water"></i>
+            <h3>Waterfalls</h3>
+            <p>Natural waterfalls with safety info & best seasons</p>
+          </div>
+          <div class="category-card" data-category="beaches">
+            <i class="fas fa-umbrella-beach"></i>
+            <h3>Beaches</h3>
+            <p>Coastal destinations with water sports & facilities</p>
+          </div>
+          <div class="category-card" data-category="hills">
+            <i class="fas fa-mountain"></i>
+            <h3>Hills & Viewpoints</h3>
+            <p>Sunrise/sunset points, trekking routes, viewpoints</p>
+          </div>
+          <div class="category-card" data-category="lakes">
+            <i class="fas fa-swimming-pool"></i>
+            <h3>Lakes, Dams & Backwaters</h3>
+            <p>Boating, water activities, scenic backwaters</p>
+          </div>
+          <div class="category-card" data-category="museums">
+            <i class="fas fa-landmark"></i>
+            <h3>Museums & Heritage</h3>
+            <p>Historical museums, heritage sites, cultural centers</p>
+          </div>
+          <div class="category-card" data-category="wildlife">
+            <i class="fas fa-paw"></i>
+            <h3>Wildlife & National Parks</h3>
+            <p>Safaris, zoos, wildlife sanctuaries</p>
+          </div>
+          <div class="category-card" data-category="shopping">
+            <i class="fas fa-shopping-bag"></i>
+            <h3>Shopping & Markets</h3>
+            <p>Traditional markets, handicrafts, local products</p>
+          </div>
+          <div class="category-card" data-category="adventure">
+            <i class="fas fa-hiking"></i>
+            <h3>Adventure & Activities</h3>
+            <p>Trekking, paragliding, camping, adventure sports</p>
+          </div>
+          <div class="category-card" data-category="food">
+            <i class="fas fa-utensils"></i>
+            <h3>Food & Culinary</h3>
+            <p>Local cuisine, street food, traditional meals</p>
+          </div>
+          <div class="category-card" data-category="nature">
+            <i class="fas fa-tree"></i>
+            <h3>Nature & Parks</h3>
+            <p>Botanical gardens, eco parks, nature reserves</p>
+          </div>
+          <div class="category-card" data-category="events">
+            <i class="fas fa-calendar-alt"></i>
+            <h3>Events & Festivals</h3>
+            <p>Temple festivals, cultural events, celebrations</p>
+          </div>
+          <div class="category-card" data-category="trips">
+            <i class="fas fa-route"></i>
+            <h3>One-Day Trips</h3>
+            <p>Nearby destinations, weekend getaways</p>
+          </div>
+          <div class="category-card" data-category="hidden">
+            <i class="fas fa-gem"></i>
+            <h3>Hidden Gems</h3>
+            <p>Underrated spots, secret locations, local favorites</p>
+          </div>
+          <div class="category-card" data-category="hillStations">
+            <i class="fas fa-mountain"></i>
+            <h3>Hill Stations</h3>
+            <p>Scenic mountain retreats, cool climate destinations</p>
+          </div>
+          <div class="category-card" data-category="unesco">
+            <i class="fas fa-landmark"></i>
+            <h3>UNESCO Heritage Sites</h3>
+            <p>World Heritage Sites, monuments of global significance</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Places Section -->
+    <section id="trending" class="trending-section">
+      <div class="container">
+        <h2 class="section-title">🔥 Trending Places</h2>
+        <p class="section-subtitle">Most viewed and searched destinations</p>
+        <div id="trendingPlaces" class="trending-grid"></div>
+      </div>
+    </section>
+
+    <!-- Content Display Area -->
+    <section id="destinations" class="content-section">
+      <div class="container">
+        <div id="categoryTitle" class="category-title"></div>
+        <div id="contentDisplay" class="content-display">
+          <div class="welcome-message">
+            <i class="fas fa-compass"></i>
+            <h2>Welcome to Explore India</h2>
+            <p>
+              Select a category above to discover amazing destinations,
+              attractions, and experiences across India.
+            </p>
+            <p>
+              Each category includes detailed information about timings, entry
+              fees, history, safety tips, and more!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hotels Section -->
+    <section id="hotels" class="hotels-section">
+      <div class="container">
+        <h2 class="section-title">🏨 Hotel Bookings</h2>
+        <div class="hotel-tabs">
+          <button class="hotel-tab active" data-hotel-type="budget">
+            Budget Hotels
+          </button>
+          <button class="hotel-tab" data-hotel-type="threeStar">
+            3-Star Hotels
+          </button>
+          <button class="hotel-tab" data-hotel-type="resorts">Resorts</button>
+          <button class="hotel-tab" data-hotel-type="homestays">
+            Homestays
+          </button>
+        </div>
+        <div id="hotelDisplay" class="hotel-grid"></div>
+      </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section id="tools" class="tools-section">
+      <div class="container">
+        <h2 class="section-title">🛠️ Travel Planning Tools</h2>
+        <div class="tools-grid">
+          <div class="tool-card" id="tripPlannerCard">
+            <i class="fas fa-route"></i>
+            <h3>AI Trip Planner</h3>
+            <p>Generate personalized itineraries with AI</p>
+            <button class="tool-btn" id="openTripPlanner">Plan Trip</button>
+          </div>
+          <div class="tool-card" id="budgetCalcCard">
+            <i class="fas fa-calculator"></i>
+            <h3>Budget Calculator</h3>
+            <p>Calculate your trip expenses</p>
+            <button class="tool-btn" id="openBudgetCalc">Calculate</button>
+          </div>
+          <div class="tool-card" id="compareCard">
+            <i class="fas fa-balance-scale"></i>
+            <h3>Compare Destinations</h3>
+            <p>Compare multiple places side-by-side</p>
+            <button class="tool-btn" id="openCompare">Compare</button>
+          </div>
+          <div class="tool-card" id="groupPlannerCard">
+            <i class="fas fa-users"></i>
+            <h3>Group Trip Planner</h3>
+            <p>Plan trips with family and friends</p>
+            <button class="tool-btn" id="openGroupPlanner">
+              Plan Together
+            </button>
+          </div>
+          <div class="tool-card" id="trainSearchCard">
+            <i class="fas fa-train"></i>
+            <h3>Train Search</h3>
+            <p>Find trains between stations</p>
+            <button class="tool-btn" id="openTrainSearch">Search Trains</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Emergency Info Section -->
+    <section id="emergency" class="emergency-section">
+      <div class="container">
+        <h2 class="section-title">🚨 Emergency Tourist Information</h2>
+        <div class="emergency-grid">
+          <div class="emergency-card">
+            <i class="fas fa-phone-alt"></i>
+            <h3>Tourist Helpline</h3>
+            <p class="emergency-number">1800-11-1363</p>
+            <p>24/7 Toll Free</p>
+          </div>
+          <div class="emergency-card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Police</h3>
+            <p class="emergency-number">100</p>
+            <p>Emergency Police Services</p>
+          </div>
+          <div class="emergency-card">
+            <i class="fas fa-ambulance"></i>
+            <h3>Ambulance</h3>
+            <p class="emergency-number">108</p>
+            <p>Emergency Medical Services</p>
+          </div>
+          <div class="emergency-card">
+            <i class="fas fa-fire"></i>
+            <h3>Fire Service</h3>
+            <p class="emergency-number">101</p>
+            <p>Fire Brigade</p>
+          </div>
+          <div class="emergency-card">
+            <i class="fas fa-hospital"></i>
+            <h3>Women Helpline</h3>
+            <p class="emergency-number">1091</p>
+            <p>Women Safety</p>
+          </div>
+          <div class="emergency-card">
+            <i class="fas fa-search"></i>
+            <h3>Lost & Found</h3>
+            <p class="emergency-number">1512</p>
+            <p>Railway Lost Items</p>
+          </div>
+          <div class="emergency-card" onclick="findNearbyHospitals()" style="cursor: pointer; background: #fee2e2; border: 2px solid #ef4444;">
+            <i class="fas fa-hospital-alt" style="color: #ef4444;"></i>
+            <h3>Nearby Hospitals</h3>
+            <p style="color: #ef4444; font-weight: bold;">Click to Find</p>
+            <p>Locate nearest medical help</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Explore India</h3>
+            <p>
+              Your complete guide to discovering the incredible beauty, culture,
+              and heritage of India.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#categories">Categories</a></li>
+              <li><a href="#destinations">Destinations</a></li>
+              <li><a href="#events">Events</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Contact</h4>
+            <p><i class="fas fa-envelope"></i> info@exploreindia.com</p>
+            <p><i class="fas fa-phone"></i> +91 1800-XXX-XXXX</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Explore India. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Destination Detail Modal -->
+    <div id="destinationModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- Trip Planner Modal -->
+    <div id="tripPlannerModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="trip-planner-content">
+          <h2>🤖 AI Trip Planner</h2>
+          <form id="tripPlannerForm">
+            <div class="form-group">
+              <label>Destination</label>
+              <input
+                type="text"
+                id="tripDestination"
+                placeholder="Enter destination"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Duration (Days)</label>
+              <input
+                type="number"
+                id="tripDuration"
+                min="1"
+                max="30"
+                value="3"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Budget Range</label>
+              <select id="tripBudget">
+                <option value="budget">Budget (₹5,000-10,000)</option>
+                <option value="moderate">Moderate (₹10,000-25,000)</option>
+                <option value="luxury">Luxury (₹25,000+)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Interests</label>
+              <select id="tripInterests" multiple>
+                <option value="temples">Temples & Religious Sites</option>
+                <option value="beaches">Beaches</option>
+                <option value="adventure">Adventure Sports</option>
+                <option value="food">Food & Culinary</option>
+                <option value="wildlife">Wildlife</option>
+                <option value="shopping">Shopping</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary">
+              Generate Itinerary
+            </button>
+          </form>
+          <div id="itineraryResult"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Budget Calculator Modal -->
+    <div id="budgetCalcModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="budget-calc-content">
+          <h2>💰 Trip Budget Calculator</h2>
+          <form id="budgetForm">
+            <div class="form-group">
+              <label>Number of Days</label>
+              <input type="number" id="budgetDays" min="1" value="3" required />
+            </div>
+            <div class="form-group">
+              <label>Number of People</label>
+              <input
+                type="number"
+                id="budgetPeople"
+                min="1"
+                value="2"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Hotel Rate (per room/night)</label>
+              <input
+                type="number"
+                id="budgetHotel"
+                min="0"
+                value="2000"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Food Cost (per person/day)</label>
+              <input
+                type="number"
+                id="budgetFood"
+                min="0"
+                value="500"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Transport Cost (total)</label>
+              <input
+                type="number"
+                id="budgetTransport"
+                min="0"
+                value="3000"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Activities & Others (per day)</label>
+              <input
+                type="number"
+                id="budgetActivities"
+                min="0"
+                value="1000"
+                required
+              />
+            </div>
+          </form>
+          <div class="budget-summary">
+            <h3>Budget Breakdown</h3>
+            <div class="budget-item">
+              <span>Accommodation:</span>
+              <span id="totalHotel">₹0</span>
+            </div>
+            <div class="budget-item">
+              <span>Food:</span>
+              <span id="totalFood">₹0</span>
+            </div>
+            <div class="budget-item">
+              <span>Transport:</span>
+              <span id="totalTransport">₹0</span>
+            </div>
+            <div class="budget-item">
+              <span>Activities:</span>
+              <span id="totalActivities">₹0</span>
+            </div>
+            <div class="budget-total">
+              <span>Total Budget:</span>
+              <span id="grandTotal">₹0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compare Destinations Modal -->
+    <div id="compareModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div id="compareContent">
+          <h2>⚖️ Compare Destinations</h2>
+          <p>Select 2-3 destinations to compare</p>
+          <div id="compareSelection"></div>
+          <div id="comparisonTable"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group Planner Modal -->
+    <div id="groupPlannerModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="group-planner-content">
+          <h2>👨‍👩‍👧‍👦 Group Trip Planner</h2>
+          <div id="groupPlannerBody"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Train Search Modal -->
+    <div id="trainSearchModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="train-search-content">
+          <h2>🚆 Search Trains</h2>
+          <form id="trainSearchForm">
+            <div class="form-group">
+              <label>From Station Code</label>
+              <input type="text" id="trainFrom" placeholder="e.g. NDLS" required style="text-transform: uppercase;" />
+            </div>
+            <div class="form-group">
+              <label>To Station Code</label>
+              <input type="text" id="trainTo" placeholder="e.g. CNB" required style="text-transform: uppercase;" />
+            </div>
+            <button type="submit" class="btn-primary">Search Trains</button>
+          </form>
+          <div id="trainResults" class="train-results"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+      <div class="modal-content auth-modal">
+        <span class="close-modal">&times;</span>
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="signin">Sign In</button>
+          <button class="auth-tab" data-tab="signup">Sign Up</button>
+        </div>
+        <div class="auth-forms">
+          <form id="signinForm" class="auth-form" data-tab="signin">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="signinEmail" required />
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input
+                type="password"
+                id="signinPassword"
+                minlength="6"
+                required
+              />
+            </div>
+            <button type="submit" class="btn-primary">Sign In</button>
+          </form>
+          <form id="signupForm" class="auth-form hidden" data-tab="signup">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="signupFullname" minlength="2" required />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="signupEmail" required />
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input
+                type="password"
+                id="signupPassword"
+                minlength="6"
+                required
+              />
+            </div>
+            <button type="submit" class="btn-primary">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div class="chat-widget">
+      <button class="chat-toggle" id="chatToggle">
+        <i class="fas fa-comments"></i>
+      </button>
+      <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+          <h3>🤖 AI Travel Assistant</h3>
+          <span class="close-chat" id="closeChat">&times;</span>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-message bot">
+            Hello! I'm your AI travel assistant. Ask me anything about traveling in India!
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="chatInput" placeholder="Type a message..." />
+          <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hospitals Button (in Emergency Section) -->
+    <!-- Will be injected via JS or we can add it here if we find the section -->
+
+    <script src="data.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="features.js"></script>
+    <script src="modals.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

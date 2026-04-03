@@ -1,0 +1,56 @@
+
+/* Train Search Styles */
+.train-search-content {
+    padding: 20px;
+}
+
+.train-results {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.train-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 5px solid #2563eb;
+}
+
+.train-info h4 {
+    margin: 0 0 5px 0;
+    color: #1e293b;
+}
+
+.train-info p {
+    margin: 2px 0;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.train-route {
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.book-btn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.book-btn:hover {
+    background: #dc2626;
+}
